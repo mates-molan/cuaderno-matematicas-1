@@ -54,7 +54,7 @@ window.CURSO_CONFIG = {
           },
           {
             "letra": "c)",
-            "texto": "Una bicicleta de montaña lleva ruedas de $35\\text{ cm}$ de radio y recorre una senda recta de $140\\text{ metros}$. ¿Qué ángulo exacto (en radianes) y cuántas vueltas completas da cada rueda? Por otro lado, si un brazo robótico de $80\\text{ cm}$ de longitud gira un ángulo de $1{,}5\\text{ rad}$, ¿qué longitud de arco describe su pinza?"
+            "texto": "Una bicicleta de montaña lleva ruedas de $35\\text{ cm}$ de radio y recorre una senda recta de $140\\text{ metros}$. ¿Qué ángulo exacto (en radianes) y cuántas vueltas completas da cada rueda? Por otro lado, un brazo robótico rígido de $80\\text{ cm}$ de longitud, anclado en un eje fijo, gira un ángulo de $1{,}5\\text{ rad}$ de modo que su pinza describe una trayectoria circular. ¿Qué distancia recorre la pinza?"
           }
         ],
         "instruccion": "Conversión exacta grados–radianes y aplicación directa de la relación $s = r \\cdot \\alpha$:",
