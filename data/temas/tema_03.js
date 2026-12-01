@@ -7,7 +7,7 @@ window.TEMAS_DATA[3] = {
   "titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
   "evaluacion": "1.ª Evaluación",
   "sesiones_impartidas": 2,
-  "apuntes_pdf": null,
+  "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
   "ejercicios_pdf": null,
   "repaso_pdf": null,
   "repaso_solucionario_pdf": null,
@@ -23,7 +23,7 @@ window.TEMAS_DATA[3] = {
         {
           "numero": 1,
           "titulo": "Ejercicio 1: Del grado al radián y el movimiento circular",
-          "referencia": "Bloque 1: El radián y la longitud de arco",
+          "referencia": "Punto 1.1 (Págs. 1 – 3, análogo a Ejemplo 1.1)",
           "enunciado": "Para trabajar en ciencias e ingeniería medimos los ángulos en <strong>radianes</strong> (la unidad natural de la circunferencia, donde $1\\text{ rad}$ corresponde a un arco cuya longitud coincide exactamente con el radio). Resuelve las siguientes situaciones:",
           "preguntas": [
             {
@@ -59,7 +59,7 @@ window.TEMAS_DATA[3] = {
         {
           "numero": 2,
           "titulo": "Ejercicio 2: Los ángulos notables sin memorizar tablas",
-          "referencia": "Bloque 1: Razones exactas de $30^\\circ$, $45^\\circ$ y $60^\\circ$",
+          "referencia": "Punto 1.3 (Págs. 4 – 5)",
           "enunciado": "En Bachillerato y PAU debemos trabajar con <strong>valores exactos con radicales</strong> (sin sustituir $\\sqrt{2}$ ni $\\sqrt{3}$ por decimales). A partir de dos figuras geométricas elementales, deduce sin usar calculadora las razones trigonométricas exactas de los ángulos notables del primer cuadrante:",
           "preguntas": [
             {
@@ -87,7 +87,7 @@ window.TEMAS_DATA[3] = {
         {
           "numero": 3,
           "titulo": "Ejercicio 3: Todas las razones trigonométricas a partir de un dato y su cuadrante",
-          "referencia": "Bloque 1: Circunferencia goniométrica, recíprocas e identidades pitagóricas",
+          "referencia": "Puntos 1.2 – 1.3 (Págs. 3 – 6, análogo a Ejemplo 1.2)",
           "enunciado": "En la circunferencia goniométrica ($r = 1$), cada ángulo corresponde a un punto $P(\\cos\\alpha, \\sin\\alpha)$, por lo que el cuadrante determina el signo de cada razón. Sin hallar el ángulo en grados ni usar aproximaciones decimales, calcula todas las razones trigonométricas exactas (directas y recíprocas) en cada caso:",
           "preguntas": [
             {
@@ -115,7 +115,7 @@ window.TEMAS_DATA[3] = {
         {
           "numero": 4,
           "titulo": "Problema 4: La maniobra de la grúa en el puerto de Cartagena",
-          "referencia": "Bloque 1: Aplicación integrada (identidad fundamental, proyección y arco)",
+          "referencia": "Puntos 1.1 – 1.2 (Págs. 1 – 4, identidad fundamental y arco)",
           "enunciado": "Una grúa del puerto de Cartagena dispone de una pluma metálica de $25\\text{ metros}$ de longitud cuyo eje de giro está anclado en la torre a $4\\text{ metros}$ de altura sobre el muelle. Durante una operación de carga, la pluma queda elevada formando un ángulo agudo $\\alpha$ con la horizontal cuyo coseno es $\\cos\\alpha = \\dfrac{7}{25}$.",
           "preguntas": [
             {

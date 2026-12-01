@@ -34,14 +34,14 @@ window.CURSO_CONFIG = {
     "tema_id": 3,
     "tema_titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
     "titulo_sesion": "Sesiones 1 y 2: El Círculo Vivo — El Radián, la Circunferencia Goniométrica y las Identidades Pitagóricas",
-    "referencia_apuntes": "Bloque 1: El círculo vivo y el lenguaje del ángulo (Apuntes disponibles próximamente)",
+    "referencia_apuntes": "Bloque 1: El radián, circunferencia goniométrica y notables (Págs. 1 – 5 de Apuntes Tema 3)",
     "mision_semanal": "Pasar a limpio en tu libreta el esquema del radián, la circunferencia goniométrica a color (coseno en azul, seno en rojo) y los 4 ejercicios de estas sesiones.",
     "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de las Sesiones 1 y 2 del Tema 3 (radianes, ángulos notables, razones por cuadrante y problema de la grúa).",
     "ejercicios_vistos": [
       {
         "numero": 1,
         "titulo": "Ejercicio 1: Del grado al radián y el movimiento circular",
-        "referencia": "Bloque 1: El radián y la longitud de arco",
+        "referencia": "Punto 1.1 (Págs. 1 – 3, análogo a Ejemplo 1.1)",
         "enunciado": "Para trabajar en ciencias e ingeniería medimos los ángulos en <strong>radianes</strong> (la unidad natural de la circunferencia, donde $1\\text{ rad}$ corresponde a un arco cuya longitud coincide exactamente con el radio). Resuelve las siguientes situaciones:",
         "preguntas": [
           {
@@ -77,7 +77,7 @@ window.CURSO_CONFIG = {
       {
         "numero": 2,
         "titulo": "Ejercicio 2: Los ángulos notables sin memorizar tablas",
-        "referencia": "Bloque 1: Razones exactas de $30^\\circ$, $45^\\circ$ y $60^\\circ$",
+        "referencia": "Punto 1.3 (Págs. 4 – 5)",
         "enunciado": "En Bachillerato y PAU debemos trabajar con <strong>valores exactos con radicales</strong> (sin sustituir $\\sqrt{2}$ ni $\\sqrt{3}$ por decimales). A partir de dos figuras geométricas elementales, deduce sin usar calculadora las razones trigonométricas exactas de los ángulos notables del primer cuadrante:",
         "preguntas": [
           {
@@ -105,7 +105,7 @@ window.CURSO_CONFIG = {
       {
         "numero": 3,
         "titulo": "Ejercicio 3: Todas las razones trigonométricas a partir de un dato y su cuadrante",
-        "referencia": "Bloque 1: Circunferencia goniométrica, recíprocas e identidades pitagóricas",
+        "referencia": "Puntos 1.2 – 1.3 (Págs. 3 – 6, análogo a Ejemplo 1.2)",
         "enunciado": "En la circunferencia goniométrica ($r = 1$), cada ángulo corresponde a un punto $P(\\cos\\alpha, \\sin\\alpha)$, por lo que el cuadrante determina el signo de cada razón. Sin hallar el ángulo en grados ni usar aproximaciones decimales, calcula todas las razones trigonométricas exactas (directas y recíprocas) en cada caso:",
         "preguntas": [
           {
@@ -133,7 +133,7 @@ window.CURSO_CONFIG = {
       {
         "numero": 4,
         "titulo": "Problema 4: La maniobra de la grúa en el puerto de Cartagena",
-        "referencia": "Bloque 1: Aplicación integrada (identidad fundamental, proyección y arco)",
+        "referencia": "Puntos 1.1 – 1.2 (Págs. 1 – 4, identidad fundamental y arco)",
         "enunciado": "Una grúa del puerto de Cartagena dispone de una pluma metálica de $25\\text{ metros}$ de longitud cuyo eje de giro está anclado en la torre a $4\\text{ metros}$ de altura sobre el muelle. Durante una operación de carga, la pluma queda elevada formando un ángulo agudo $\\alpha$ con la horizontal cuyo coseno es $\\cos\\alpha = \\dfrac{7}{25}$.",
         "preguntas": [
           {
@@ -208,11 +208,11 @@ window.CURSO_CONFIG = {
       "estado": "en_curso",
       "sesiones_impartidas": 2,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
-      "apuntes_pdf": null,
+      "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
       "ejercicios_pdf": null,
       "repaso_pdf": null,
       "repaso_solucionario_pdf": null,
-      "apuntes_listos": false,
+      "apuntes_listos": true,
       "ejercicios_listos": false,
       "total_ejercicios_libreta": 0,
       "total_tareas_classroom": 0,
