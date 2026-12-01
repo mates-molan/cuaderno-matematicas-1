@@ -30,13 +30,13 @@ window.CURSO_CONFIG = {
     "aviso": "Examen del Tema 1 finalizado. Consulta el enunciado y el solucionario resuelto en la pestaña del Tema 1."
   },
   "ultima_clase": {
-    "fecha": "Lunes 30 de Noviembre de 2026",
+    "fecha": "Lunes 30 de Noviembre y Martes 1 de Diciembre de 2026",
     "tema_id": 3,
     "tema_titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
-    "titulo_sesion": "Sesión 1: El Círculo Vivo — El Radián, la Circunferencia Goniométrica y las Identidades Pitagóricas",
+    "titulo_sesion": "Sesiones 1 y 2: El Círculo Vivo — El Radián, la Circunferencia Goniométrica y las Identidades Pitagóricas",
     "referencia_apuntes": "Bloque 1: El círculo vivo y el lenguaje del ángulo (Apuntes disponibles próximamente)",
-    "mision_semanal": "Pasar a limpio en tu libreta el esquema del radián, la circunferencia goniométrica a color (coseno en azul, seno en rojo) y los 4 ejercicios de hoy.",
-    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de la Sesión 1 del Tema 3 (radianes, ángulos notables, razones por cuadrante y problema de la grúa).",
+    "mision_semanal": "Pasar a limpio en tu libreta el esquema del radián, la circunferencia goniométrica a color (coseno en azul, seno en rojo) y los 4 ejercicios de estas sesiones.",
+    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de las Sesiones 1 y 2 del Tema 3 (radianes, ángulos notables, razones por cuadrante y problema de la grúa).",
     "ejercicios_vistos": [
       {
         "numero": 1,
@@ -206,7 +206,7 @@ window.CURSO_CONFIG = {
       "titulo": "Trigonometría Plana y Resolución de Triángulos",
       "evaluacion": "1.ª Evaluación",
       "estado": "en_curso",
-      "sesiones_impartidas": 1,
+      "sesiones_impartidas": 2,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
       "apuntes_pdf": null,
       "ejercicios_pdf": null,
