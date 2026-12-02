@@ -6,7 +6,7 @@ window.TEMAS_DATA[3] = {
   "id": 3,
   "titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
   "evaluacion": "1.ª Evaluación",
-  "sesiones_impartidas": 2,
+  "sesiones_impartidas": 3,
   "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
   "ejercicios_pdf": null,
   "repaso_pdf": null,
@@ -16,9 +16,9 @@ window.TEMAS_DATA[3] = {
   "semanas_ejercicios": [],
   "sesiones": [
     {
-      "numero": "1 y 2",
-      "fecha": "Lunes 30 de Noviembre y Martes 1 de Diciembre de 2026",
-      "titulo": "El Círculo Vivo: El Radián, la Circunferencia Goniométrica y las Identidades Pitagóricas",
+      "numero": "1, 2 y 3",
+      "fecha": "Lunes 30 de Noviembre, Martes 1 y Jueves 3 de Diciembre de 2026",
+      "titulo": "El Círculo Vivo y Primeras Distancias: Radián, Razones Trigonométricas y Triángulos Rectángulos",
       "ejercicios": [
         {
           "numero": 1,
@@ -139,6 +139,98 @@ window.TEMAS_DATA[3] = {
             }
           ],
           "idea_clave": "Cuando un problema te da una razón trigonométrica en fracción (como $\\cos\\alpha = \\frac{7}{25}$), NO busques el ángulo con $\\arccos$ redondeando decimales: usa las identidades pitagóricas para obtener las distancias exactas sin perder precisión."
+        },
+        {
+          "numero": 5,
+          "titulo": "Problema 5: El acantilado de Cabo Tiñoso y el dron de rescate",
+          "referencia": "Punto 2.1 (Págs. 9 – 10, elevación, depresión y razones trigonométricas)",
+          "enunciado": "Desde lo alto de un acantilado vertical de $90\\text{ metros}$ sobre el mar, un puesto de rescate ve dos cosas en la misma línea recta mar adentro: una boya cerca de la costa, mirando hacia abajo con un ángulo de depresión de $60^\\circ$, y más lejos un velero averiado, mirando hacia abajo con un ángulo de depresión de $30^\\circ$.",
+          "preguntas": [
+            {
+              "letra": "a)",
+              "texto": "Calcula la distancia horizontal desde la base del acantilado hasta la boya, hasta el velero y la distancia que hay entre los dos (en valor exacto con raíces y aproximada al centímetro)."
+            },
+            {
+              "letra": "b)",
+              "texto": "Un dron de rescate sale desde lo alto del acantilado y vuela en línea recta hacia el velero a una velocidad constante de $15\\text{ m/s}$. ¿Cuántos metros recorre por el aire y cuántos segundos tarda en llegar?"
+            }
+          ],
+          "instruccion": "Dibujo del acantilado, ángulos de depresión (siempre desde la horizontal), distancias horizontales y vuelo del dron:",
+          "apartados": [
+            {
+              "letra": "a)",
+              "texto": "<strong>Distancias horizontales con la tangente ($d_1 > 0$, $d_2 > 0$):</strong><br>El ángulo de depresión se mide <strong>respecto a la línea horizontal superior</strong> (nunca respecto a la pared vertical del acantilado). Por alternos internos, coincide con el ángulo de elevación desde el mar hacia lo alto:<br>• <strong>Distancia a la boya ($60^\\circ$):</strong> $\\tan 60^\\circ = \\dfrac{90}{d_1} \\implies \\sqrt{3} = \\dfrac{90}{d_1} \\implies d_1 = \\dfrac{90}{\\sqrt{3}} = \\dfrac{90\\sqrt{3}}{3} = \\boldsymbol{30\\sqrt{3}\\text{ m}} \\approx \\boldsymbol{51{,}96\\text{ m}}$.<br>• <strong>Distancia al velero ($30^\\circ$):</strong> $\\tan 30^\\circ = \\dfrac{90}{d_2} \\implies \\dfrac{\\sqrt{3}}{3} = \\dfrac{90}{d_2} \\implies d_2 = \\dfrac{270}{\\sqrt{3}} = \\boldsymbol{90\\sqrt{3}\\text{ m}} \\approx \\boldsymbol{155{,}88\\text{ m}}$.<br>• <strong>Distancia entre la boya y el velero:</strong> $d_2 - d_1 = 90\\sqrt{3} - 30\\sqrt{3} = \\boldsymbol{60\\sqrt{3}\\text{ m}} \\approx \\boldsymbol{103{,}92\\text{ m}}$.<div style='margin-top:10px;text-align:center;'><svg viewBox='0 0 390 196' style='max-width:390px;width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;'><polygon points='16,134 16,30 62,30 62,134' fill='#e2e8f0' stroke='#475569' stroke-width='1.6'/><line x1='62' y1='30' x2='350' y2='30' stroke='#94a3b8' stroke-width='1.5' stroke-dasharray='4,3'/><text x='350' y='22' text-anchor='end' font-size='10.5' font-weight='700' fill='#64748b'>Horizontal</text><line x1='62' y1='134' x2='372' y2='134' stroke='#0284c7' stroke-width='2.2'/><line x1='62' y1='30' x2='62' y2='134' stroke='#dc2626' stroke-width='2.6'/><text x='39' y='86' text-anchor='middle' font-size='11' font-weight='700' fill='#dc2626'>90 m</text><rect x='62' y='124' width='10' height='10' fill='none' stroke='#64748b' stroke-width='1.2'/><line x1='62' y1='30' x2='122' y2='134' stroke='#2563eb' stroke-width='2.1'/><line x1='62' y1='30' x2='242' y2='134' stroke='#059669' stroke-width='2.5'/><path d='M 118 30 A 56 56 0 0 1 110.5 58' fill='none' stroke='#059669' stroke-width='1.8'/><text x='124' y='47' font-size='10.5' font-weight='700' fill='#059669'>30°</text><path d='M 96 30 A 34 34 0 0 1 79 59.4' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='92' y='65' font-size='10.5' font-weight='700' fill='#2563eb'>60°</text><path d='M 100 134 A 22 22 0 0 1 111 114.9' fill='none' stroke='#2563eb' stroke-width='1.6'/><text x='89' y='127' font-size='10' font-weight='700' fill='#2563eb'>60°</text><path d='M 208 134 A 34 34 0 0 1 212.7 117' fill='none' stroke='#059669' stroke-width='1.6'/><text x='194' y='128' font-size='10' font-weight='700' fill='#059669'>30°</text><circle cx='62' cy='30' r='3.5' fill='#0f172a'/><circle cx='122' cy='134' r='3.8' fill='#2563eb'/><circle cx='242' cy='134' r='3.8' fill='#059669'/><text x='139' y='128' font-size='10.5' font-weight='700' fill='#2563eb'>Boya</text><text x='256' y='128' font-size='10.5' font-weight='700' fill='#059669'>Velero</text><text x='186' y='83' font-size='10.5' font-weight='700' fill='#059669'>L = 180 m (dron)</text><line x1='62' y1='148' x2='120' y2='148' stroke='#2563eb' stroke-width='1.4'/><line x1='124' y1='148' x2='242' y2='148' stroke='#334155' stroke-width='1.4'/><text x='91' y='162' text-anchor='middle' font-size='10' font-weight='700' fill='#2563eb'>d₁ = 30√3 m</text><text x='183' y='162' text-anchor='middle' font-size='10' font-weight='700' fill='#334155'>d₂ − d₁ = 60√3 m</text><line x1='62' y1='174' x2='242' y2='174' stroke='#059669' stroke-width='1.4'/><text x='152' y='188' text-anchor='middle' font-size='10.5' font-weight='700' fill='#059669'>d₂ = 90√3 m</text></svg></div>"
+            },
+            {
+              "letra": "b)",
+              "texto": "<strong>Distancia por el aire (hipotenusa $L$) y tiempo de vuelo:</strong><br>En el triángulo grande, el acantilado ($90\\text{ m}$) es el cateto opuesto al ángulo de $30^\\circ$ y el vuelo del dron es la hipotenusa $L$:<br>$\\sin 30^\\circ = \\dfrac{90}{L} \\implies \\dfrac{1}{2} = \\dfrac{90}{L} \\implies L = \\boldsymbol{180\\text{ m}}$.<br>A una velocidad constante de $15\\text{ m/s}$, el dron tarda:<br>$t = \\dfrac{180}{15} = \\boldsymbol{12\\text{ segundos}}$."
+            }
+          ],
+          "idea_clave": "Ojo con la trampa clásica: el ángulo de depresión SIEMPRE se mide desde la horizontal hacia abajo, nunca desde la pared vertical. Si te equivocas, te saldrá la boya más lejos que el velero, lo cual contradice el enunciado."
+        },
+        {
+          "numero": 6,
+          "titulo": "Problema 6: El molino de viento de la sierra",
+          "referencia": "Punto 2.1 (Págs. 10 – 11, doble observación en el mismo lado)",
+          "enunciado": "Un grupo de técnicos quiere saber a qué altura del suelo está el centro de las aspas de un gran molino de viento situado al otro lado de una zona vallada a la que no pueden entrar. Para medirlo usan un aparato colocado sobre un trípode a $1{,}6\\text{ metros}$ del suelo. Desde un punto $A$ ven el centro de las aspas mirando hacia arriba con un ángulo de elevación de $30^\\circ$. Después caminan $80\\text{ metros}$ en línea recta hacia el molino hasta un punto $B$, desde donde el ángulo de elevación pasa a ser de $45^\\circ$.",
+          "preguntas": [
+            {
+              "letra": "a)",
+              "texto": "Calcula a qué altura sobre el suelo está el centro de las aspas (expresa primero la altura por encima del trípode en valor exacto con raíces y da después la altura total aproximada al centímetro)."
+            },
+            {
+              "letra": "b)",
+              "texto": "Cada aspa del molino mide $45\\text{ metros}$ de largo. ¿Cuál es la altura máxima a la que llega la punta cuando está arriba del todo y a qué altura queda del suelo cuando pasa por abajo? ¿Cumple la regla de dejar al menos $20\\text{ metros}$ libres hasta el suelo?"
+            }
+          ],
+          "instruccion": "Sistema de dos tangentes (doble observación), racionalización del resultado y altura del trípode:",
+          "apartados": [
+            {
+              "letra": "a)",
+              "texto": "<strong>Planteamiento ($h > 0$ altura sobre el trípode, $x > 0$ distancia horizontal desde $B$ al molino):</strong><br>$\\begin{cases} \\tan 45^\\circ = \\dfrac{h}{x} & \\implies 1 = \\dfrac{h}{x} \\implies x = h \\\\[0.25cm] \\tan 30^\\circ = \\dfrac{h}{x + 80} & \\implies \\dfrac{\\sqrt{3}}{3} = \\dfrac{h}{h + 80} \\end{cases}$<br>Sustituimos $x = h$ y despejamos $h$ (recordando que $\\dfrac{\\sqrt{3}}{3} = \\dfrac{1}{\\sqrt{3}}$):<br>$\\dfrac{1}{\\sqrt{3}} = \\dfrac{h}{h + 80} \\implies h + 80 = \\sqrt{3}\\,h \\implies h(\\sqrt{3} - 1) = 80 \\implies h = \\dfrac{80}{\\sqrt{3} - 1}$.<br><strong>Racionalizamos con el conjugado (Tema 1):</strong><br>$h = \\dfrac{80(\\sqrt{3} + 1)}{(\\sqrt{3} - 1)(\\sqrt{3} + 1)} = \\dfrac{80(\\sqrt{3} + 1)}{3 - 1} = \\boldsymbol{40(\\sqrt{3} + 1)\\text{ m}} \\approx 109{,}28\\text{ m}$.<br><strong>Altura total sobre el suelo (sumando el trípode de $1{,}6\\text{ m}$):</strong><br>$H = 40(\\sqrt{3} + 1) + 1{,}6 \\approx 109{,}28 + 1{,}60 = \\boldsymbol{110{,}88\\text{ m}}$.<div style='margin-top:10px;text-align:center;'><svg viewBox='0 0 390 198' style='max-width:390px;width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;'><line x1='18' y1='160' x2='372' y2='160' stroke='#64748b' stroke-width='2'/><line x1='58' y1='144' x2='290' y2='144' stroke='#94a3b8' stroke-width='1.4' stroke-dasharray='4,3'/><line x1='82.4' y1='144' x2='82.4' y2='160' stroke='#475569' stroke-width='2'/><line x1='160' y1='144' x2='160' y2='160' stroke='#475569' stroke-width='2'/><line x1='266' y1='144' x2='266' y2='160' stroke='#475569' stroke-width='3'/><line x1='266' y1='38' x2='266' y2='144' stroke='#dc2626' stroke-width='2.6'/><line x1='266' y1='38' x2='281' y2='12' stroke='#64748b' stroke-width='2.6' stroke-linecap='round'/><line x1='266' y1='38' x2='236' y2='38' stroke='#64748b' stroke-width='2.6' stroke-linecap='round'/><line x1='266' y1='38' x2='281' y2='64' stroke='#64748b' stroke-width='2.6' stroke-linecap='round'/><line x1='82.4' y1='144' x2='266' y2='38' stroke='#2563eb' stroke-width='2.2'/><line x1='160' y1='144' x2='266' y2='38' stroke='#059669' stroke-width='2.2'/><rect x='256' y='134' width='10' height='10' fill='none' stroke='#64748b' stroke-width='1.2'/><path d='M 120.4 144 A 38 38 0 0 0 115.3 125' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='126' y='139' font-size='10.5' font-weight='700' fill='#2563eb'>30°</text><path d='M 188 144 A 28 28 0 0 0 179.8 124.2' fill='none' stroke='#059669' stroke-width='1.8'/><text x='193' y='138' font-size='10.5' font-weight='700' fill='#059669'>45°</text><circle cx='82.4' cy='144' r='3.2' fill='#2563eb'/><circle cx='160' cy='144' r='3.2' fill='#059669'/><circle cx='266' cy='38' r='4' fill='#0f172a'/><text x='69' y='142' font-size='11' font-weight='700' fill='#2563eb'>A</text><text x='149' y='142' font-size='11' font-weight='700' fill='#059669'>B</text><text x='294' y='41' font-size='10' font-weight='700' fill='#334155'>Centro aspas</text><text x='275' y='98' font-size='10.5' font-weight='700' fill='#dc2626'>h = 40(√3+1) m</text><text x='275' y='156' font-size='10' font-weight='700' fill='#475569'>1,6 m</text><line x1='82.4' y1='171' x2='158' y2='171' stroke='#0f172a' stroke-width='1.4'/><line x1='162' y1='171' x2='266' y2='171' stroke='#2563eb' stroke-width='1.4'/><text x='121' y='186' text-anchor='middle' font-size='10.5' font-weight='700' fill='#0f172a'>80 m</text><text x='214' y='186' text-anchor='middle' font-size='10.5' font-weight='700' fill='#2563eb'>x = h</text></svg></div>"
+            },
+            {
+              "letra": "b)",
+              "texto": "<strong>Recorrido de las aspas ($45\\text{ m}$ desde el centro a $110{,}88\\text{ m}$):</strong><br>• <strong>Altura máxima (aspa hacia arriba):</strong> $H_{\\max} = 110{,}88 + 45 = \\boldsymbol{155{,}88\\text{ m}}$.<br>• <strong>Altura mínima (aspa hacia abajo):</strong> $H_{\\min} = 110{,}88 - 45 = \\boldsymbol{65{,}88\\text{ m}}$.<br>Como $65{,}88\\text{ m} > 20\\text{ m}$, <strong>sí cumple la regla de seguridad</strong> con mucho margen."
+            }
+          ],
+          "idea_clave": "Cuando no puedes acercarte a la base de un objeto alto, medir el ángulo desde dos puntos en línea te da un sistema de dos tangentes con dos incógnitas ($h$ y $x$). ¡Y nunca te olvides al final de sumar la altura del aparato o de los ojos del observador!"
+        },
+        {
+          "numero": 7,
+          "titulo": "Problema 7: El globo aerostático entre dos observadores",
+          "referencia": "Punto 2.1 (Pág. 11, doble observación desde lados opuestos)",
+          "enunciado": "Un globo aerostático está parado en el aire sobre un terreno llano, entre dos observadores $A$ y $B$ situados en el suelo a $1\\,200\\text{ metros}$ uno del otro (en la misma línea que pasa justo por debajo del globo). En el mismo momento, $A$ ve el globo mirando hacia arriba con un ángulo de elevación de $40^\\circ$, y $B$ lo ve con un ángulo de elevación de $55^\\circ$.",
+          "preguntas": [
+            {
+              "letra": "a)",
+              "texto": "Antes de hacer ninguna cuenta, ¿de quién está más cerca el globo, de $A$ o de $B$? Explica por qué en una frase."
+            },
+            {
+              "letra": "b)",
+              "texto": "Calcula a qué altura está el globo y la distancia por el suelo desde el punto situado justo debajo del globo hasta $A$ y hasta $B$ (redondea a las décimas)."
+            },
+            {
+              "letra": "c)",
+              "texto": "¿Qué distancia hay en línea recta por el aire desde el observador más cercano hasta el globo?"
+            }
+          ],
+          "instruccion": "Predicción geométrica, sistema de dos tangentes con lados opuestos ($x$ y $1200 - x$) y despeje simbólico antes de usar la calculadora:",
+          "apartados": [
+            {
+              "letra": "a)",
+              "texto": "<strong>Predicción antes de calcular:</strong> Está <strong>más cerca de $B$</strong>, porque para mirar a la misma altura necesita levantar más la vista ($55^\\circ > 40^\\circ$): cuanto más empinado es el ángulo de elevación, menor es la distancia horizontal."
+            },
+            {
+              "letra": "b)",
+              "texto": "<strong>Altura del globo ($h > 0$) y distancias por el suelo ($0 < x < 1200$):</strong><br>Llamamos $x$ a la distancia por el suelo desde $A$ hasta el punto justo debajo del globo; entonces la distancia desde ese punto hasta $B$ es $1200 - x$:<br>$\\begin{cases} \\tan 40^\\circ = \\dfrac{h}{x} & \\implies h = x \\cdot \\tan 40^\\circ \\\\[0.25cm] \\tan 55^\\circ = \\dfrac{h}{1200 - x} & \\implies h = (1200 - x) \\cdot \\tan 55^\\circ \\end{cases}$<br>Igualamos $h$ y <strong>despejamos $x$ con las tangentes sin redondear todavía</strong>:<br>$x\\tan 40^\\circ = 1200\\tan 55^\\circ - x\\tan 55^\\circ \\implies x(\\tan 40^\\circ + \\tan 55^\\circ) = 1200\\tan 55^\\circ$<br>$x = \\dfrac{1200\\tan 55^\\circ}{\\tan 40^\\circ + \\tan 55^\\circ} \\approx \\boldsymbol{755{,}9\\text{ m}}$ (distancia desde $A$).<br>• <strong>Distancia desde $B$:</strong> $1200 - x \\approx \\boldsymbol{444{,}1\\text{ m}}$ (confirma la predicción: está más cerca de $B$).<br>• <strong>Altura del globo:</strong> $h = x \\cdot \\tan 40^\\circ \\approx 755{,}8846 \\cdot \\tan 40^\\circ \\approx \\boldsymbol{634{,}3\\text{ m}}$.<div style='margin-top:10px;text-align:center;'><svg viewBox='0 0 390 198' style='max-width:390px;width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;'><line x1='24' y1='152' x2='366' y2='152' stroke='#64748b' stroke-width='2'/><ellipse cx='206.6' cy='18' rx='10' ry='12' fill='#fef3c7' stroke='#d97706' stroke-width='1.8'/><line x1='202' y1='29' x2='204.5' y2='34' stroke='#92400e' stroke-width='1.2'/><line x1='211' y1='29' x2='208.5' y2='34' stroke='#92400e' stroke-width='1.2'/><rect x='203.6' y='34' width='6' height='4' fill='#92400e' rx='1'/><line x1='206.6' y1='38' x2='206.6' y2='152' stroke='#dc2626' stroke-width='2.2' stroke-dasharray='4,3'/><rect x='196.6' y='142' width='10' height='10' fill='none' stroke='#64748b' stroke-width='1.2'/><line x1='68' y1='152' x2='206.6' y2='36' stroke='#2563eb' stroke-width='2.2'/><line x1='288' y1='152' x2='206.6' y2='36' stroke='#059669' stroke-width='2.6'/><path d='M 102 152 A 34 34 0 0 0 94 130.1' fill='none' stroke='#2563eb' stroke-width='1.8'/><text x='106' y='146' font-size='10.5' font-weight='700' fill='#2563eb'>40°</text><path d='M 260 152 A 28 28 0 0 1 271.9 129.1' fill='none' stroke='#059669' stroke-width='1.8'/><text x='240' y='146' font-size='10.5' font-weight='700' fill='#059669'>55°</text><circle cx='68' cy='152' r='3.4' fill='#2563eb'/><circle cx='288' cy='152' r='3.4' fill='#059669'/><text x='54' y='155' font-size='11' font-weight='700' fill='#2563eb'>A</text><text x='297' y='155' font-size='11' font-weight='700' fill='#059669'>B</text><text x='199' y='98' text-anchor='end' font-size='10.5' font-weight='700' fill='#dc2626'>h ≈ 634,3 m</text><text x='258' y='88' font-size='10.5' font-weight='700' fill='#059669'>d ≈ 774,3 m</text><text x='135' y='168' text-anchor='middle' font-size='10' font-weight='700' fill='#2563eb'>x ≈ 755,9 m</text><text x='254' y='168' text-anchor='middle' font-size='10' font-weight='700' fill='#059669'>1200 − x ≈ 444,1 m</text><line x1='68' y1='178' x2='288' y2='178' stroke='#334155' stroke-width='1.4'/><text x='178' y='192' text-anchor='middle' font-size='10.5' font-weight='700' fill='#334155'>1 200 m</text></svg></div>"
+            },
+            {
+              "letra": "c)",
+              "texto": "<strong>Distancia directa por el aire desde $B$ (hipotenusa $d_B$):</strong><br>Usando el seno de $55^\\circ$ en el triángulo derecho (con la altura guardada sin redondear en la calculadora):<br>$\\sin 55^\\circ = \\dfrac{h}{d_B} \\implies d_B = \\dfrac{h}{\\sin 55^\\circ} \\approx \\dfrac{634{,}2625}{\\sin 55^\\circ} \\approx \\boldsymbol{774{,}3\\text{ m}}$.<br><em>Comprobación con el coseno:</em> $d_B = \\dfrac{1200 - x}{\\cos 55^\\circ} \\approx \\dfrac{444{,}1154}{\\cos 55^\\circ} \\approx 774{,}3\\text{ m}$ (¡coincide al milímetro!)."
+            }
+          ],
+          "idea_clave": "Cuando los ángulos no son notables ($40^\\circ, 55^\\circ$), comprueba que tu calculadora científica está en modo DEG (grados) y despeja la fórmula completa antes de teclear: si redondeas $\\tan 40^\\circ$ y $\\tan 55^\\circ$ demasiado pronto, arrastrarás metros de error al resultado final."
         }
       ]
     }
