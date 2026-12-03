@@ -539,8 +539,11 @@ function renderTemaDetailHeader(temaId) {
   const lblTest = document.getElementById('subtab-label-test');
   const lblRadar = document.getElementById('subtab-label-radar');
 
+  const apuntesUrl = (temaData && temaData.apuntes_pdf) || (temaMeta && temaMeta.apuntes_pdf);
+  const ejerciciosUrl = (temaData && temaData.ejercicios_pdf) || (temaMeta && temaMeta.ejercicios_pdf);
+
   if (lblPizarra) lblPizarra.textContent = numSesiones > 0 ? `Diario de Pizarra (${numSesiones} ses.)` : 'Diario de Pizarra';
-  if (lblLibreta) lblLibreta.textContent = numLibreta > 0 ? `Tu Libreta (${numLibreta} ej.)` : 'Tu Libreta (semanal)';
+  if (lblLibreta) lblLibreta.textContent = numLibreta > 0 ? `Tu Libreta (${numLibreta} ej.)` : (ejerciciosUrl ? 'Tu Libreta (hoja PDF)' : 'Tu Libreta');
   if (lblClassroom) lblClassroom.textContent = numTareas > 0 ? `Tareas Classroom (${numTareas})` : 'Tareas Classroom';
   if (lblTest) lblTest.textContent = numTests > 0 ? `Controles y Test (${numTests})` : 'Controles y Test';
   if (lblRadar) lblRadar.textContent = numRadar > 0 ? `Tu Radar (${numRadar} ítems)` : 'Tu Radar';
@@ -569,8 +572,6 @@ function renderTemaDetailHeader(temaId) {
 
   if (actionsEl) {
     let btnsHtml = '';
-    const apuntesUrl = (temaData && temaData.apuntes_pdf) || (temaMeta && temaMeta.apuntes_pdf);
-    const ejerciciosUrl = (temaData && temaData.ejercicios_pdf) || (temaMeta && temaMeta.ejercicios_pdf);
 
     if (apuntesUrl) {
       btnsHtml += `
@@ -669,9 +670,24 @@ function renderDiarioPlegado(temaId = currentTemaId) {
 function renderSemanaHoja(temaId = currentTemaId) {
   const container = document.getElementById('temaEjerciciosSemanaContainer');
   const bannerContainer = document.getElementById('hojaDownloadBannerContainer');
+  const introEl = document.getElementById('libretaIntroTexto');
   if (!container) return;
 
   const t = window.TEMAS_DATA && window.TEMAS_DATA[temaId];
+  const tieneSemanas = Boolean(t && t.semanas_ejercicios && t.semanas_ejercicios.length > 0);
+  const tieneHojaPdf = Boolean(t && (t.ejercicios_pdf || t.repaso_pdf));
+
+  if (introEl) {
+    if (tieneSemanas) {
+      introEl.style.display = 'block';
+      introEl.textContent = 'Aquí tienes los problemas para currártelos en tu libreta a tu ritmo. Si vas al día, ¡enhorabuena, vas como un tiro! Y si te has despistado un poco con semanas anteriores (aquí no juzgamos a nadie 😉), despliega la semana que necesites y ponte al día:';
+    } else if (tieneHojaPdf) {
+      introEl.style.display = 'block';
+      introEl.textContent = 'Descarga arriba la hoja de ejercicios completa en PDF para trabajarla en tu libreta a tu ritmo (al final del documento tienes las soluciones breves para contrastar tus resultados).';
+    } else {
+      introEl.style.display = 'none';
+    }
+  }
 
   // Banner superior de descarga (Hoja de Ejercicios y Ficha de Repaso si existen)
   if (bannerContainer) {
@@ -726,12 +742,16 @@ function renderSemanaHoja(temaId = currentTemaId) {
     }
   }
 
-  if (!t || !t.semanas_ejercicios || t.semanas_ejercicios.length === 0) {
-    container.innerHTML = `
-      <div style="padding: 24px; background: #ffffff; border-radius: 12px; border: 1.5px solid var(--border-soft); text-align: center; color: var(--text-muted);">
-        <p style="font-size: 1.05rem;">📝 Las hojas de trabajo para este tema se activarán al comenzar la unidad.</p>
-      </div>
-    `;
+  if (!tieneSemanas) {
+    if (tieneHojaPdf) {
+      container.innerHTML = '';
+    } else {
+      container.innerHTML = `
+        <div style="padding: 24px; background: #ffffff; border-radius: 12px; border: 1.5px solid var(--border-soft); text-align: center; color: var(--text-muted);">
+          <p style="font-size: 1.05rem;">📝 Las hojas de trabajo para este tema se activarán al comenzar la unidad.</p>
+        </div>
+      `;
+    }
     return;
   }
 
