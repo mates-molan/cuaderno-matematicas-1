@@ -6,7 +6,7 @@ window.TEMAS_DATA[3] = {
   "id": 3,
   "titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
   "evaluacion": "1.ª Evaluación",
-  "sesiones_impartidas": 3,
+  "sesiones_impartidas": 4,
   "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
   "ejercicios_pdf": null,
   "repaso_pdf": null,
@@ -16,8 +16,8 @@ window.TEMAS_DATA[3] = {
   "semanas_ejercicios": [],
   "sesiones": [
     {
-      "numero": "1, 2 y 3",
-      "fecha": "Lunes 30 de Noviembre, Martes 1 y Jueves 3 de Diciembre de 2026",
+      "numero": "1, 2, 3 y 4",
+      "fecha": "Lunes 30 de Noviembre, Martes 1, Jueves 3 y Viernes 4 de Diciembre de 2026",
       "titulo": "El Círculo Vivo y Primeras Distancias: Radián, Razones Trigonométricas y Triángulos Rectángulos",
       "ejercicios": [
         {

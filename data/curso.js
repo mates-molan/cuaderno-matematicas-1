@@ -30,13 +30,13 @@ window.CURSO_CONFIG = {
     "aviso": "Examen del Tema 1 finalizado. Consulta el enunciado y el solucionario resuelto en la pestaña del Tema 1."
   },
   "ultima_clase": {
-    "fecha": "Lunes 30 de Noviembre, Martes 1 y Jueves 3 de Diciembre de 2026",
+    "fecha": "Lunes 30 de Noviembre, Martes 1, Jueves 3 y Viernes 4 de Diciembre de 2026",
     "tema_id": 3,
     "tema_titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
-    "titulo_sesion": "Sesiones 1, 2 y 3: El Círculo Vivo y Primeras Distancias — Radián, Razones Trigonométricas y Triángulos Rectángulos",
+    "titulo_sesion": "Sesiones 1, 2, 3 y 4: El Círculo Vivo y Primeras Distancias — Radián, Razones Trigonométricas y Triángulos Rectángulos",
     "referencia_apuntes": "Bloque 1 (Págs. 1 – 6) y Bloque 2.1: Triángulos rectángulos aplicados y doble observación (Págs. 9 – 11 de Apuntes Tema 3)",
     "mision_semanal": "Pasar a limpio en tu libreta la circunferencia goniométrica a color (coseno en azul, seno en rojo) y los 7 ejercicios de estas sesiones, dibujando siempre el croquis antes de calcular.",
-    "trabajo_semanal_pendiente": "Completar en tu libreta los 7 ejercicios de las Sesiones 1, 2 y 3 del Tema 3 (radianes, ángulos notables, razones por cuadrante, problema de la grúa y los tres problemas de distancias con triángulos rectángulos).",
+    "trabajo_semanal_pendiente": "Completar en tu libreta los 7 ejercicios de las Sesiones 1, 2, 3 y 4 del Tema 3 (radianes, ángulos notables, razones por cuadrante, problema de la grúa y los tres problemas de distancias con triángulos rectángulos).",
     "ejercicios_vistos": [
       {
         "numero": 1,
@@ -298,7 +298,7 @@ window.CURSO_CONFIG = {
       "titulo": "Trigonometría Plana y Resolución de Triángulos",
       "evaluacion": "1.ª Evaluación",
       "estado": "en_curso",
-      "sesiones_impartidas": 3,
+      "sesiones_impartidas": 4,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
       "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
       "ejercicios_pdf": null,
