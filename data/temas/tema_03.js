@@ -8,7 +8,7 @@ window.TEMAS_DATA[3] = {
   "evaluacion": "1.ª Evaluación",
   "sesiones_impartidas": 4,
   "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
-  "ejercicios_pdf": null,
+  "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf",
   "repaso_pdf": null,
   "repaso_solucionario_pdf": null,
   "tareas_classroom": [],

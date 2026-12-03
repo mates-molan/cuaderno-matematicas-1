@@ -301,11 +301,11 @@ window.CURSO_CONFIG = {
       "sesiones_impartidas": 4,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
       "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf",
-      "ejercicios_pdf": null,
+      "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf",
       "repaso_pdf": null,
       "repaso_solucionario_pdf": null,
       "apuntes_listos": true,
-      "ejercicios_listos": false,
+      "ejercicios_listos": true,
       "total_ejercicios_libreta": 0,
       "total_tareas_classroom": 0,
       "total_controles_test": 0
