@@ -30,13 +30,13 @@ window.CURSO_CONFIG = {
     "aviso": "Examen del Tema 1 finalizado. Consulta el enunciado y el solucionario resuelto en la pestaña del Tema 1."
   },
   "ultima_clase": {
-    "fecha": "Jueves 10 de Diciembre de 2026",
+    "fecha": "Jueves 10 y Viernes 11 de Diciembre de 2026",
     "tema_id": 3,
     "tema_titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
-    "titulo_sesion": "Sesión 5: Reducción al Primer Cuadrante y Ángulos Mayores de 360° — Simetrías Visuales, Radianes y Movimiento Circular",
+    "titulo_sesion": "Sesiones 5 y 6: Reducción al Primer Cuadrante y Ángulos Mayores de 360° — Simetrías Visuales, Radianes y Movimiento Circular",
     "referencia_apuntes": "Bloque 1.3: Simetrías visuales, complementarios y ángulos > 360° (Págs. 5 – 7) y Problema 1.4 (Págs. 7 – 9 de Apuntes Tema 3)",
     "mision_semanal": "Practicar en tu libreta la reducción al primer cuadrante dibujando siempre la circunferencia goniométrica antes de escribir el signo (y afianzar el Ejercicio 3 de la Hoja de Problemas del Tema 3).",
-    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de la Sesión 5 (tabla del 1.er cuadrante, simetrías en grados y radianes, reducción algebraica sin ángulo y problema de la centrifugadora espacial).",
+    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de las Sesiones 5 y 6 (tabla del 1.er cuadrante, simetrías en grados y radianes, reducción algebraica sin ángulo y problema de la centrifugadora espacial).",
     "ejercicios_vistos": [
       {
         "numero": 1,
@@ -222,7 +222,7 @@ window.CURSO_CONFIG = {
       "titulo": "Trigonometría Plana y Resolución de Triángulos",
       "evaluacion": "1.ª Evaluación",
       "estado": "en_curso",
-      "sesiones_impartidas": 5,
+      "sesiones_impartidas": 6,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
       "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
       "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",

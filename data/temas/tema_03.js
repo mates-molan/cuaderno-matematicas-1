@@ -6,7 +6,7 @@ window.TEMAS_DATA[3] = {
   "id": 3,
   "titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
   "evaluacion": "1.ª Evaluación",
-  "sesiones_impartidas": 5,
+  "sesiones_impartidas": 6,
   "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
   "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
   "repaso_pdf": null,
@@ -235,8 +235,8 @@ window.TEMAS_DATA[3] = {
       ]
     },
     {
-      "numero": 5,
-      "fecha": "Jueves 10 de Diciembre de 2026",
+      "numero": "5 y 6",
+      "fecha": "Jueves 10 y Viernes 11 de Diciembre de 2026",
       "titulo": "Reducción al Primer Cuadrante y Ángulos Mayores de 360°: Simetrías Visuales, Radianes y Movimiento Circular",
       "ejercicios": [
         {
