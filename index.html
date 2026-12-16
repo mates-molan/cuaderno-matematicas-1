@@ -14,7 +14,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
 
   <!-- Estilos modulares desacoplados -->
-  <link rel="stylesheet" href="css/estilos.css?v=20261210_095606">
+  <link rel="stylesheet" href="css/estilos.css?v=20261216_203316">
 </head>
 <body>
 
@@ -66,16 +66,17 @@
 
         <h2 class="hero-title" id="heroTituloSesion">Cargando sesión...</h2>
         <div class="hero-subtitle">
-          <span id="heroTemaNombre" style="font-weight: 700; color: #1e293b;">Tema 1: Herramientas del Álgebra</span>
+          <span class="badge-hero-eval" id="heroEvaluacion">2.ª Evaluación</span>
+          <span id="heroTemaNombre" style="font-weight: 700; color: #1e293b;">Tema 3: Trigonometría Plana y Resolución de Triángulos</span>
           <span class="hero-tag-ref" id="heroReferencia">📖 Apuntes</span>
         </div>
 
         <div class="hero-action-bar">
-          <div class="homework-notice" onclick="irASemanaActual()" title="Hacer clic para ir directamente a la tarea en tu libreta">
+          <div class="homework-notice" onclick="irAMisionHero()" title="Hacer clic para ir directamente al trabajo propuesto">
             <span>📌</span>
             <span id="heroMisionSemanal">
-              <strong>Misión semanal:</strong> Ejercicios 7 al 11 en tu libreta (Potencias, radicales, racionalización e identidades notables). ¡A tu ritmo, pero no lo dejes para el último día! 😉
-              <span class="homework-link-btn">Ver semana →</span>
+              <strong>Misión semanal:</strong> Cargando misión...
+              <span class="homework-link-btn">Ver tarea →</span>
             </span>
           </div>
 
@@ -137,8 +138,12 @@
           </span>
         </div>
 
-        <div class="temas-grid" id="temasGridContainer">
-          <!-- Renderizado dinámico de temas activos por app.js -->
+        <div class="eval-filter-bar" id="evalFilterBar" role="tablist" aria-label="Filtrar por evaluación">
+          <!-- Renderizado dinámico de píldoras de evaluación por app.js -->
+        </div>
+
+        <div class="eval-shelves-container" id="temasGridContainer">
+          <!-- Renderizado dinámico de evaluaciones y temas activos por app.js -->
         </div>
       </div>
 
@@ -177,7 +182,7 @@
             </button>
             <button class="subtab-btn subtab-btn-test" id="subtab-btn-test" onclick="switchSubTab('controles-test', this)">
               <span>✍️</span>
-              <span id="subtab-label-test">Controles y Test</span>
+              <span id="subtab-label-test">Exámenes y Controles</span>
             </button>
             <button class="subtab-btn subtab-btn-radar" id="subtab-btn-radar" onclick="switchSubTab('comprueba-tema', this)">
               <span>🎯</span>
@@ -218,10 +223,10 @@
             </div>
           </div>
 
-          <!-- Subtab 4: Controles y Test de Aula (Enunciados y Solucionarios) -->
+          <!-- Subtab 4: Exámenes y Controles de Aula (Enunciados y Solucionarios) -->
           <div class="subtab-panel" id="subtab-controles-test">
             <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 0.95rem;">
-              Controles tipo test realizados en clase: consulta los enunciados y soluciones paso a paso para auto-corregir:
+              Exámenes escritos, controles tipo test y fichas de repaso del tema: consulta los enunciados y solucionarios paso a paso para auto-corregir:
             </p>
             <div id="temaControlesTestContainer">
               <!-- Renderizado dinámico -->
@@ -246,12 +251,12 @@
   </main>
 
   <!-- Módulos de Datos Desacoplados -->
-  <script src="data/curso.js?v=20261210_095606"></script>
-  <script src="data/temas/tema_01.js?v=20261210_095606"></script>
-  <script src="data/temas/tema_02.js?v=20261210_095606"></script>
-  <script src="data/temas/tema_03.js?v=20261210_095606"></script>
+  <script src="data/curso.js?v=20261216_203316"></script>
+  <script src="data/temas/tema_01.js?v=20261216_203316"></script>
+  <script src="data/temas/tema_02.js?v=20261216_203316"></script>
+  <script src="data/temas/tema_03.js?v=20261216_203316"></script>
 
   <!-- Motor de la Aplicación -->
-  <script src="js/app.js?v=20261210_095606"></script>
+  <script src="js/app.js?v=20261216_203316"></script>
 </body>
 </html>

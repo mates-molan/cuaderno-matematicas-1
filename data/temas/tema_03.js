@@ -5,13 +5,31 @@ window.TEMAS_DATA = window.TEMAS_DATA || {};
 window.TEMAS_DATA[3] = {
   "id": 3,
   "titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
-  "evaluacion": "1.ª Evaluación",
-  "sesiones_impartidas": 6,
+  "evaluacion": "2.ª Evaluación",
+  "sesiones_impartidas": 7,
   "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
   "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
   "repaso_pdf": null,
   "repaso_solucionario_pdf": null,
-  "tareas_classroom": [],
+  "tareas_classroom": [
+    {
+      "id": "Tarea-05",
+      "numero": 5,
+      "titulo": "Tarea de Navidad: Razones trigonométricas, distancias y arcos",
+      "fecha_asignacion": "17 de Diciembre de 2026",
+      "fecha_limite": "Miércoles 6 de Enero de 2027 (20:00 h)",
+      "estado": "activa",
+      "pdf_tarea": "pdf/Tarea_Navidad_Tema3_Trigonometria_1Bach.pdf",
+      "pdf_solucionario": null,
+      "aviso_solucionario": "Soluciones breves incluidas en la última página del PDF para autocomprobación (lo que se evalúa es el desarrollo completo)",
+      "criterios_entrega": "Empezaremos la tarea en clase los últimos días antes de las vacaciones para resolver dudas y el resto lo terminas en casa. Es un trabajo individual a mano en tu libreta o en folios, con letra clara, esquemas obligatorios en los bloques 2 y 3, procedimiento completo y unidades. Escanea o fotografía las hojas y súbelas en un único archivo PDF ordenado y legible a Google Classroom antes del miércoles 6 de enero de 2027 a las 20:00 h.",
+      "ejercicios_incluidos": [
+        "Bloque 1 (Ejercicios 1 al 3): Razones de cualquier ángulo sin calculadora — reducción al primer cuadrante, ángulos no notables y cálculo exacto a partir de una razón.",
+        "Bloque 2 (Ejercicios 4 al 9): Medir lo inalcanzable con triángulos rectángulos — la sombra del instituto, el faro y el velero, el chopo al otro lado del río, la antena entre dos amigos, la tirolina entre dos colinas y el dron y el campanario.",
+        "Bloque 3 (Ejercicios 10 al 14): Arcos y radianes — el reloj de la torre, el horizonte desde el Teide, Eratóstenes mide la Tierra, la noria de la feria y la pista de atletismo."
+      ]
+    }
+  ],
   "controles_test": [],
   "semanas_ejercicios": [],
   "sesiones": [
@@ -235,9 +253,9 @@ window.TEMAS_DATA[3] = {
       ]
     },
     {
-      "numero": "5 y 6",
-      "fecha": "Jueves 10 y Viernes 11 de Diciembre de 2026",
-      "titulo": "Reducción al Primer Cuadrante y Ángulos Mayores de 360°: Simetrías Visuales, Radianes y Movimiento Circular",
+      "numero": "5, 6 y 7",
+      "fecha": "Jueves 10, Viernes 11 y Jueves 17 de Diciembre de 2026",
+      "titulo": "Reducción al Primer Cuadrante, Ángulos Mayores de 360° y Arranque de la Tarea de Navidad",
       "ejercicios": [
         {
           "numero": 1,

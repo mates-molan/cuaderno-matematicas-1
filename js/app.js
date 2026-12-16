@@ -3,7 +3,8 @@
 // IES Ricardo Ortega — 1.º Bachillerato de Ciencias y Tecnología
 // =========================================================================
 
-let currentTemaId = 1;
+let currentTemaId = 3;
+let currentEvalFilter = 'all';
 
 // Convierte negritas Markdown (**texto**) en etiquetas HTML <strong>texto</strong>
 function formatInlineMd(str) {
@@ -247,17 +248,33 @@ function renderAlDia() {
 
   const fechaEl = document.getElementById('heroFecha');
   const tituloSesionEl = document.getElementById('heroTituloSesion');
+  const evalEl = document.getElementById('heroEvaluacion');
   const temaNombreEl = document.getElementById('heroTemaNombre');
   const refEl = document.getElementById('heroReferencia');
   const misionEl = document.getElementById('heroMisionSemanal');
 
+  const temaMetaHero = (config.temas || []).find(t => t.id === u.tema_id);
+  const temaDataHero = window.TEMAS_DATA && window.TEMAS_DATA[u.tema_id];
+  const evalTexto = u.evaluacion || (temaMetaHero && temaMetaHero.evaluacion) || '';
+
   if (fechaEl) fechaEl.innerHTML = `<span>🗓️</span> <span>${u.fecha}</span>`;
   if (tituloSesionEl) tituloSesionEl.textContent = u.titulo_sesion;
+  if (evalEl) {
+    if (evalTexto) {
+      evalEl.textContent = evalTexto;
+      evalEl.style.display = 'inline-flex';
+    } else {
+      evalEl.style.display = 'none';
+    }
+  }
   if (temaNombreEl) temaNombreEl.textContent = u.tema_titulo;
   if (refEl) refEl.textContent = '📖 Apuntes: ' + u.referencia_apuntes;
   if (misionEl && (u.mision_semanal || u.trabajo_semanal_pendiente)) {
     const texto = u.mision_semanal || u.trabajo_semanal_pendiente;
-    misionEl.innerHTML = `<strong>Misión semanal:</strong> ${texto} <span class="homework-link-btn">Ver semana →</span>`;
+    const vaATarea = u.accion_mision === 'tarea' && config.tarea_classroom_activa && config.tarea_classroom_activa.existe;
+    const tieneSemanasHero = Boolean(temaDataHero && temaDataHero.semanas_ejercicios && temaDataHero.semanas_ejercicios.length > 0);
+    const linkLabel = vaATarea ? 'Ver tarea →' : (tieneSemanasHero ? 'Ver semana →' : 'Ver hoja →');
+    misionEl.innerHTML = `<strong>Misión semanal:</strong> ${texto} <span class="homework-link-btn">${linkLabel}</span>`;
   }
 
   const classroomEl = document.getElementById('heroClassroomNotice');
@@ -326,7 +343,18 @@ function renderAlDia() {
     const temaSesion = (config.temas || []).find(t => t.id === u.tema_id);
     const temaActual = (config.temas || []).find(t => t.id === config.tema_actual_id);
     const tTest = (config.control_test_activo && config.control_test_activo.existe) ? config.control_test_activo : null;
+    const tClassroom = (config.tarea_classroom_activa && config.tarea_classroom_activa.existe) ? config.tarea_classroom_activa : null;
     let heroBtnsHtml = '';
+
+    if (tClassroom && tClassroom.estado === 'activa' && tClassroom.pdf_tarea) {
+      const shortTarea = (tClassroom.titulo || 'Tarea Activa').split(':')[0].trim();
+      heroBtnsHtml += `
+        <a href="${tClassroom.pdf_tarea}" target="_blank" class="btn-action-emerald" title="Descargar el enunciado en PDF de la tarea activa">
+          <span>📤</span>
+          <span>${shortTarea} (PDF)</span>
+        </a>
+      `;
+    }
 
     if (tTest && tTest.pdf_examen) {
       heroBtnsHtml += `
@@ -430,86 +458,227 @@ function renderAlDia() {
   initDragToScroll();
 }
 
-// Renderizado Cuadrícula de Temas (Vista Temario General: Temas Activos)
+// Cambiar filtro de evaluación en el Temario
+function setEvalFilter(filterVal) {
+  currentEvalFilter = filterVal;
+  renderTemasGrid();
+  renderMath();
+}
+
+// Construye una tarjeta de tema reutilizable dentro de su estante de evaluación
+function buildTemaCardHtml(t) {
+  let badgeNumClass = 'badge-tema-num';
+  let estadoLabel = 'TEMA ' + t.numero;
+  let cardClick = `onclick="openTemaDetail(${t.id}, 'pizarra-diario', false)"`;
+  let btnText = 'Entrar al Tema ' + t.numero;
+  let btnIcon = '→';
+
+  if (t.estado === 'en_curso') {
+    estadoLabel += ' • EN CURSO';
+  } else if (t.estado === 'completado') {
+    estadoLabel += ' • COMPLETADO';
+    badgeNumClass += ' completado';
+  } else {
+    estadoLabel += ' • PRÓXIMAMENTE';
+    btnText = 'Consultar Programa';
+  }
+
+  const temaData = window.TEMAS_DATA && window.TEMAS_DATA[t.id];
+  const numTareas = (temaData && temaData.tareas_classroom) ? temaData.tareas_classroom.length : (t.total_tareas_classroom || 0);
+  const numTests = (temaData && temaData.controles_test) ? temaData.controles_test.length : (t.total_controles_test || 0);
+  const numRadar = (temaData && temaData.comprueba) ? temaData.comprueba.length : 0;
+  const guiaUrl = (temaData && temaData.guia_apoyo_pdf) || t.guia_apoyo_pdf;
+  const guiaTitulo = (temaData && temaData.guia_apoyo_titulo) || t.guia_apoyo_titulo || 'Guía Visual de Apoyo';
+
+  let metaPillsHtml = '';
+  if (t.apuntes_listos && t.apuntes_pdf) {
+    metaPillsHtml += `<a href="${t.apuntes_pdf}" target="_blank" class="meta-pill meta-pill-btn meta-pill-apuntes" onclick="event.stopPropagation()" title="Abrir directamente los Apuntes en PDF">📘 Apuntes (PDF) ↗</a>`;
+  }
+  if (t.ejercicios_listos && t.ejercicios_pdf) {
+    metaPillsHtml += `<a href="${t.ejercicios_pdf}" target="_blank" class="meta-pill meta-pill-btn meta-pill-hoja" onclick="event.stopPropagation()" title="Abrir directamente la Hoja de Problemas en PDF">📄 Hoja de Problemas (PDF) ↗</a>`;
+  }
+  if (guiaUrl) {
+    metaPillsHtml += `<a href="${guiaUrl}" target="_blank" class="meta-pill meta-pill-btn meta-pill-guia" onclick="event.stopPropagation()" title="Abrir ${guiaTitulo} en PDF">📐 ${guiaTitulo} (PDF) ↗</a>`;
+  }
+
+  // Botones de sección interactivos que llevan directamente a la pestaña correspondiente
+  metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-pizarra" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'pizarra-diario')" title="Ir al Diario de Pizarra de este tema">📅 ${t.sesiones_impartidas > 0 ? t.sesiones_impartidas + ' Sesiones de Pizarra' : 'Diario de Pizarra'} →</button>`;
+
+  if (t.total_ejercicios_libreta > 0 || t.ejercicios_listos) {
+    metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-libreta" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'semana-hoja')" title="Ir a los Ejercicios y Hojas de Libreta">📝 ${t.total_ejercicios_libreta > 0 ? t.total_ejercicios_libreta + ' Ejercicios de Libreta' : 'Tu Libreta'} →</button>`;
+  }
+
+  if (numTareas > 0) {
+    const labelTareas = numTareas === 1 ? '1 Tarea de Classroom' : `${numTareas} Tareas de Classroom`;
+    metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-classroom" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'tareas-classroom')" title="Ir a las Tareas y Solucionarios de Classroom">📤 ${labelTareas} →</button>`;
+  }
+
+  if (numTests > 0 || t.repaso_pdf) {
+    const labelTests = numTests > 0 ? (numTests === 1 ? '1 Examen / Control' : `${numTests} Exámenes y Controles`) : 'Exámenes y Repaso';
+    metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-test" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'controles-test')" title="Ir a los Exámenes, Controles y Solucionarios">✍️ ${labelTests} →</button>`;
+  }
+
+  if (numRadar > 0) {
+    metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-radar" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'comprueba-tema')" title="Ir al Radar de Autoevaluación de este tema">🎯 Tu Radar (${numRadar}) →</button>`;
+  }
+
+  const evalBadgeClass = t.estado === 'en_curso' ? 'badge-eval eval-activa' : 'badge-eval eval-cerrada';
+
+  return `
+    <article class="tema-card ${t.estado === 'en_curso' ? 'tema-card-active' : ''}" ${cardClick}>
+      <div>
+        <div class="tema-card-top">
+          <span class="${badgeNumClass}">${estadoLabel}</span>
+          <span class="${evalBadgeClass}">${t.evaluacion}</span>
+        </div>
+        <h4 class="tema-card-title">${t.titulo}</h4>
+        <p class="tema-card-desc">${t.descripcion}</p>
+      </div>
+      <div>
+        <div class="tema-card-meta-label">🧭 Ir directo a una sección o material:</div>
+        <div class="tema-card-meta">
+          ${metaPillsHtml}
+        </div>
+        <div class="tema-card-btn">
+          <span>${btnText}</span>
+          <span>${btnIcon}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+// Renderizado Cuadrícula de Temas agrupada en Estantes Inteligentes por Evaluación
 function renderTemasGrid() {
   const config = window.CURSO_CONFIG;
   const container = document.getElementById('temasGridContainer');
+  const filterBar = document.getElementById('evalFilterBar');
   if (!config || !config.temas || !container) return;
 
-  let html = '';
-  config.temas.forEach(t => {
-    let badgeNumClass = 'badge-tema-num';
-    let estadoLabel = 'TEMA ' + t.numero;
-    let cardClick = `onclick="openTemaDetail(${t.id}, 'pizarra-diario', false)"`;
-    let btnText = 'Entrar al Tema ' + t.numero;
-    let btnIcon = '→';
+  // Construir lista ordenada de evaluaciones (Actual primero, luego completadas de más reciente a más antigua)
+  const evalsRaw = Array.isArray(config.evaluaciones) && config.evaluaciones.length > 0
+    ? config.evaluaciones
+    : Array.from(new Set(config.temas.map(t => t.evaluacion))).map((nombre, idx) => ({
+        id: idx + 1,
+        nombre,
+        estado: config.temas.some(t => t.evaluacion === nombre && t.estado === 'en_curso') ? 'en_curso' : 'completada',
+        etiqueta: config.temas.some(t => t.evaluacion === nombre && t.estado === 'en_curso') ? 'En curso' : 'Evaluación cerrada',
+        subtitulo: ''
+      }));
 
-    if (t.estado === 'en_curso') {
-      estadoLabel += ' • EN CURSO';
-    } else if (t.estado === 'completado') {
-      estadoLabel += ' • COMPLETADO';
-    } else {
-      estadoLabel += ' • PRÓXIMAMENTE';
-      btnText = 'Consultar Programa';
-    }
+  const evalGroups = evalsRaw
+    .map(ev => {
+      const temasEv = config.temas.filter(t =>
+        (t.evaluacion_id !== undefined ? t.evaluacion_id === ev.id : t.evaluacion === ev.nombre)
+      );
+      const totalSesiones = temasEv.reduce((acc, t) => acc + (t.sesiones_impartidas || 0), 0);
+      const totalExamenes = temasEv.reduce((acc, t) => {
+        const td = window.TEMAS_DATA && window.TEMAS_DATA[t.id];
+        return acc + ((td && td.controles_test) ? td.controles_test.length : (t.total_controles_test || 0));
+      }, 0);
+      return { ...ev, temas: temasEv, totalSesiones, totalExamenes };
+    })
+    .filter(ev => ev.temas.length > 0)
+    .sort((a, b) => {
+      if (a.estado === 'en_curso' && b.estado !== 'en_curso') return -1;
+      if (b.estado === 'en_curso' && a.estado !== 'en_curso') return 1;
+      return b.id - a.id;
+    });
 
-    const temaData = window.TEMAS_DATA && window.TEMAS_DATA[t.id];
-    const numSesiones = (temaData && temaData.sesiones) ? temaData.sesiones.length : (t.sesiones_impartidas || 0);
-    const numTareas = (temaData && temaData.tareas_classroom) ? temaData.tareas_classroom.length : (t.total_tareas_classroom || 0);
-    const numTests = (temaData && temaData.controles_test) ? temaData.controles_test.length : (t.total_controles_test || 0);
-    const numRadar = (temaData && temaData.comprueba) ? temaData.comprueba.length : 0;
-
-    let metaPillsHtml = '';
-    if (t.apuntes_listos && t.apuntes_pdf) {
-      metaPillsHtml += `<a href="${t.apuntes_pdf}" target="_blank" class="meta-pill meta-pill-btn meta-pill-apuntes" onclick="event.stopPropagation()" title="Abrir directamente los Apuntes en PDF">📘 Apuntes (PDF) ↗</a>`;
-    }
-    if (t.ejercicios_listos && t.ejercicios_pdf) {
-      metaPillsHtml += `<a href="${t.ejercicios_pdf}" target="_blank" class="meta-pill meta-pill-btn meta-pill-hoja" onclick="event.stopPropagation()" title="Abrir directamente la Hoja de Problemas en PDF">📄 Hoja de Problemas (PDF) ↗</a>`;
-    }
-
-    // Botones de sección interactivos que llevan directamente a la pestaña correspondiente
-    metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-pizarra" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'pizarra-diario')" title="Ir al Diario de Pizarra de este tema">📅 ${t.sesiones_impartidas > 0 ? t.sesiones_impartidas + ' Sesiones de Pizarra' : 'Diario de Pizarra'} →</button>`;
-
-    if (t.total_ejercicios_libreta > 0 || t.ejercicios_listos) {
-      metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-libreta" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'semana-hoja')" title="Ir a los Ejercicios de la Semana (Tu Libreta)">📝 ${t.total_ejercicios_libreta > 0 ? t.total_ejercicios_libreta + ' Ejercicios de Libreta' : 'Tu Libreta'} →</button>`;
-    }
-
-    if (numTareas > 0) {
-      const labelTareas = numTareas === 1 ? '1 Tarea de Classroom' : `${numTareas} Tareas de Classroom`;
-      metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-classroom" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'tareas-classroom')" title="Ir a las Tareas y Solucionarios de Classroom">📤 ${labelTareas} →</button>`;
-    }
-
-    if (numTests > 0 || t.repaso_pdf) {
-      const labelTests = numTests > 0 ? (numTests === 1 ? '1 Control / Examen' : `${numTests} Controles / Exámenes`) : 'Exámenes y Repaso';
-      metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-test" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'controles-test')" title="Ir a los Controles Tipo Test y Solucionarios">✍️ ${labelTests} →</button>`;
-    }
-
-    if (numRadar > 0) {
-      metaPillsHtml += `<button type="button" class="meta-pill meta-pill-btn meta-pill-radar" onclick="event.stopPropagation(); irATemaSeccion(${t.id}, 'comprueba-tema')" title="Ir al Radar de Autoevaluación de este tema">🎯 Tu Radar (${numRadar}) →</button>`;
-    }
-
-    html += `
-      <article class="tema-card" ${cardClick}>
-        <div>
-          <div class="tema-card-top">
-            <span class="${badgeNumClass}">${estadoLabel}</span>
-            <span class="badge-eval">${t.evaluacion}</span>
-          </div>
-          <h4 class="tema-card-title">${t.titulo}</h4>
-          <p class="tema-card-desc">${t.descripcion}</p>
-        </div>
-        <div>
-          <div class="tema-card-meta-label">🧭 Ir directo a una sección o material:</div>
-          <div class="tema-card-meta">
-            ${metaPillsHtml}
-          </div>
-          <div class="tema-card-btn">
-            <span>${btnText}</span>
-            <span>${btnIcon}</span>
-          </div>
-        </div>
-      </article>
+  // Renderizar barra de píldoras filtro (0 fricción)
+  if (filterBar) {
+    let pillsHtml = `
+      <button type="button" class="eval-filter-pill ${currentEvalFilter === 'all' ? 'active' : ''}" onclick="setEvalFilter('all')" role="tab" aria-selected="${currentEvalFilter === 'all'}">
+        <span>🌟</span>
+        <span>Todo el curso</span>
+        <span class="eval-filter-count">${config.temas.length}</span>
+      </button>
     `;
+
+    evalGroups.forEach(ev => {
+      const isSelected = String(currentEvalFilter) === String(ev.id);
+      const icon = ev.estado === 'en_curso' ? '🟢' : '✅';
+      pillsHtml += `
+        <button type="button" class="eval-filter-pill ${ev.estado === 'en_curso' ? 'pill-current' : 'pill-done'} ${isSelected ? 'active' : ''}" onclick="setEvalFilter(${ev.id})" role="tab" aria-selected="${isSelected}">
+          <span>${icon}</span>
+          <span>${ev.nombre}</span>
+          <span class="eval-filter-count">${ev.temas.length}</span>
+        </button>
+      `;
+    });
+
+    filterBar.innerHTML = pillsHtml;
+  }
+
+  // Filtrar según selección
+  const visibleGroups = currentEvalFilter === 'all'
+    ? evalGroups
+    : evalGroups.filter(ev => String(ev.id) === String(currentEvalFilter));
+
+  let html = '';
+  visibleGroups.forEach(ev => {
+    const cardsHtml = ev.temas.map(buildTemaCardHtml).join('');
+    const gridClass = ev.temas.length === 1 ? 'temas-grid single-tema' : 'temas-grid';
+    const temasLabel = ev.temas.length === 1 ? '1 tema' : `${ev.temas.length} temas`;
+    const sesionesLabel = `${ev.totalSesiones} sesiones`;
+    const examenesLabel = ev.totalExamenes > 0 ? `${ev.totalExamenes} exámenes y controles` : '';
+
+    if (ev.estado === 'en_curso') {
+      // Estante principal siempre abierto arriba del todo
+      html += `
+        <section class="eval-shelf eval-en-curso">
+          <div class="eval-shelf-header">
+            <div class="eval-shelf-header-left">
+              <span class="eval-status-badge en-curso">
+                <span class="eval-pulse-dot"></span>
+                <span>EN CURSO</span>
+              </span>
+              <div class="eval-shelf-titles">
+                <h4 class="eval-shelf-title">${ev.nombre}</h4>
+                ${ev.subtitulo ? `<p class="eval-shelf-sub">${ev.subtitulo}</p>` : ''}
+              </div>
+            </div>
+            <div class="eval-shelf-stats">
+              <span class="eval-stat-pill">📚 ${temasLabel}</span>
+              <span class="eval-stat-pill">📅 ${sesionesLabel}</span>
+            </div>
+          </div>
+          <div class="${gridClass}">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    } else {
+      // Evaluación cerrada: acordeón elegante plegado en vista 'all', o desplegado al filtrarla directamente
+      const openAttr = currentEvalFilter !== 'all' ? ' open' : '';
+      const temasResumen = ev.temas.map(t => `Tema ${t.numero}: ${t.titulo}`).join(' · ');
+      html += `
+        <details class="eval-shelf eval-completada"${openAttr} ontoggle="onAccordionToggle()">
+          <summary class="eval-shelf-summary">
+            <div class="eval-shelf-header-left">
+              <span class="eval-status-badge completada">✅ CERRADA</span>
+              <div class="eval-shelf-titles">
+                <h4 class="eval-shelf-title">${ev.nombre}</h4>
+                <p class="eval-shelf-sub">${temasResumen}</p>
+              </div>
+            </div>
+            <div class="eval-shelf-summary-right">
+              <div class="eval-shelf-stats">
+                <span class="eval-stat-pill">📚 ${temasLabel}</span>
+                <span class="eval-stat-pill">📅 ${sesionesLabel}</span>
+                ${examenesLabel ? `<span class="eval-stat-pill eval-stat-exams">✍️ ${examenesLabel}</span>` : ''}
+              </div>
+              <span class="eval-shelf-toggle-icon" aria-hidden="true">▼</span>
+            </div>
+          </summary>
+          <div class="eval-shelf-body">
+            <div class="${gridClass}">
+              ${cardsHtml}
+            </div>
+          </div>
+        </details>
+      `;
+    }
   });
 
   container.innerHTML = html;
@@ -541,11 +710,13 @@ function renderTemaDetailHeader(temaId) {
 
   const apuntesUrl = (temaData && temaData.apuntes_pdf) || (temaMeta && temaMeta.apuntes_pdf);
   const ejerciciosUrl = (temaData && temaData.ejercicios_pdf) || (temaMeta && temaMeta.ejercicios_pdf);
+  const guiaUrl = (temaData && temaData.guia_apoyo_pdf) || (temaMeta && temaMeta.guia_apoyo_pdf);
+  const guiaTitulo = (temaData && temaData.guia_apoyo_titulo) || (temaMeta && temaMeta.guia_apoyo_titulo) || 'Guía Visual de Apoyo';
 
   if (lblPizarra) lblPizarra.textContent = numSesiones > 0 ? `Diario de Pizarra (${numSesiones} ses.)` : 'Diario de Pizarra';
   if (lblLibreta) lblLibreta.textContent = numLibreta > 0 ? `Tu Libreta (${numLibreta} ej.)` : (ejerciciosUrl ? 'Tu Libreta (hoja PDF)' : 'Tu Libreta');
   if (lblClassroom) lblClassroom.textContent = numTareas > 0 ? `Tareas Classroom (${numTareas})` : 'Tareas Classroom';
-  if (lblTest) lblTest.textContent = numTests > 0 ? `Controles y Test (${numTests})` : 'Controles y Test';
+  if (lblTest) lblTest.textContent = numTests > 0 ? `Exámenes y Controles (${numTests})` : 'Exámenes y Controles';
   if (lblRadar) lblRadar.textContent = numRadar > 0 ? `Tu Radar (${numRadar} ítems)` : 'Tu Radar';
 
   if (temaMeta) {
@@ -563,9 +734,9 @@ function renderTemaDetailHeader(temaId) {
         pillsSub.push(`<button type="button" class="detail-sub-link" onclick="switchSubTab('tareas-classroom', null, true)">📤 ${numTareas} ${numTareas === 1 ? 'tarea' : 'tareas'} de Classroom</button>`);
       }
       if (numTests > 0) {
-        pillsSub.push(`<button type="button" class="detail-sub-link" onclick="switchSubTab('controles-test', null, true)">✍️ ${numTests} ${numTests === 1 ? 'control test' : 'controles test'}</button>`);
+        pillsSub.push(`<button type="button" class="detail-sub-link" onclick="switchSubTab('controles-test', null, true)">✍️ ${numTests} ${numTests === 1 ? 'examen / control' : 'exámenes y controles'}</button>`);
       }
-      pillsSub.push(`<span style="color: var(--text-muted);">${temaMeta.evaluacion}</span>`);
+      pillsSub.push(`<span class="detail-eval-tag">${temaMeta.evaluacion}</span>`);
       subEl.innerHTML = pillsSub.join(' <span style="color: #cbd5e1;">•</span> ');
     }
   }
@@ -586,6 +757,14 @@ function renderTemaDetailHeader(temaId) {
         <a href="${ejerciciosUrl}" target="_blank" class="btn-action-purple">
           <span>📄</span>
           <span>Hoja de Problemas (PDF)</span>
+        </a>
+      `;
+    }
+    if (guiaUrl) {
+      btnsHtml += `
+        <a href="${guiaUrl}" target="_blank" class="btn-action-teal" title="Abrir ${guiaTitulo} en PDF">
+          <span>📐</span>
+          <span>Guía Visual (PDF)</span>
         </a>
       `;
     }
@@ -689,7 +868,7 @@ function renderSemanaHoja(temaId = currentTemaId) {
     }
   }
 
-  // Banner superior de descarga (Hoja de Ejercicios y Ficha de Repaso si existen)
+  // Banner superior de descarga (Hoja de Ejercicios, Guía Visual y Ficha de Repaso si existen)
   if (bannerContainer) {
     let bannersHtml = '';
     if (t && t.ejercicios_pdf) {
@@ -699,12 +878,37 @@ function renderSemanaHoja(temaId = currentTemaId) {
             <span class="hoja-download-icon">📑</span>
             <div>
               <h4 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: 2px;">Hoja de Ejercicios: Tema ${t.id}</h4>
-              <p style="color: var(--text-muted); font-size: 0.92rem;">Documento completo en PDF con soluciones finales para contrastar tu trabajo.</p>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">${t.ejercicios_solucionario_pdf ? 'Documento completo en PDF con todos los problemas del tema y su solucionario resuelto paso a paso.' : 'Documento completo en PDF con soluciones finales para contrastar tu trabajo.'}</p>
             </div>
           </div>
-          <a href="${t.ejercicios_pdf}" target="_blank" class="btn-action-purple">
-            <span>📄</span>
-            <span>Ver / Descargar Hoja (PDF)</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="${t.ejercicios_pdf}" target="_blank" class="btn-action-purple">
+              <span>📄</span>
+              <span>Ver / Descargar Hoja (PDF)</span>
+            </a>
+            ${t.ejercicios_solucionario_pdf ? `
+              <a href="${t.ejercicios_solucionario_pdf}" target="_blank" class="btn-action-emerald">
+                <span>✅</span>
+                <span>Solucionario Completo (PDF)</span>
+              </a>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+    if (t && t.guia_apoyo_pdf) {
+      bannersHtml += `
+        <div class="hoja-download-banner" style="background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%); border-color: #99f6e4;">
+          <div class="hoja-download-info">
+            <span class="hoja-download-icon">📐</span>
+            <div>
+              <h4 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: 2px;">${t.guia_apoyo_titulo || 'Guía Visual de Apoyo'}</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">Formulario visual con esquemas de figuras planas, cuerpos geométricos, áreas y volúmenes para plantear problemas.</p>
+            </div>
+          </div>
+          <a href="${t.guia_apoyo_pdf}" target="_blank" class="btn-action-teal">
+            <span>📐</span>
+            <span>Ver Guía Visual (PDF)</span>
           </a>
         </div>
       `;
@@ -866,7 +1070,7 @@ function renderTareasClassroom(temaId = currentTemaId) {
         </a>
         <div class="solucion-pendiente-box">
           <span>🔒</span>
-          <span>Solucionario cerrado (se publicará aquí tras vencer el plazo de entrega)</span>
+          <span>${tarea.aviso_solucionario || 'Solucionario cerrado (se publicará aquí tras vencer el plazo de entrega)'}</span>
         </div>
       `;
     } else if (tarea.estado === 'solucionario_disponible') {
@@ -1065,7 +1269,7 @@ function renderControlesTest(temaId = currentTemaId) {
 
         <div class="test-body">
           <div class="test-meta-row">
-            <span class="test-meta-item">📝 <strong>Formato:</strong> ${test.num_preguntas} cuestiones</span>
+            <span class="test-meta-item">📝 <strong>Formato:</strong> ${test.formato || `${test.num_preguntas} ${test.num_preguntas === 1 ? 'ejercicio' : 'cuestiones'}`}</span>
             <span class="test-meta-item">🎯 <strong>Temas:</strong> ${test.descripcion || 'Contenidos de la unidad'}</span>
           </div>
 
@@ -1317,6 +1521,17 @@ function switchSubTab(subId, clickedBtn = null, scrollToSection = false) {
   renderMath();
 }
 
+// Enlace rápido desde la caja de misión del Hero Banner
+function irAMisionHero() {
+  const config = window.CURSO_CONFIG;
+  const u = config && config.ultima_clase;
+  if (u && u.accion_mision === 'tarea' && config.tarea_classroom_activa && config.tarea_classroom_activa.existe) {
+    irATareasClassroom();
+    return;
+  }
+  irASemanaActual();
+}
+
 // Enlace rápido desde la portada a los problemas de la semana
 function irASemanaActual() {
   const config = window.CURSO_CONFIG;
@@ -1385,6 +1600,9 @@ function renderMath() {
 
 // Inicialización de la aplicación
 function init() {
+  if (window.CURSO_CONFIG && window.CURSO_CONFIG.tema_actual_id) {
+    currentTemaId = window.CURSO_CONFIG.tema_actual_id;
+  }
   renderAlDia();
   renderTemasGrid();
   renderTemaDetailHeader(currentTemaId);

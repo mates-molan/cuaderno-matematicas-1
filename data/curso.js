@@ -6,37 +6,56 @@ window.CURSO_CONFIG = {
   "nivel": "1.º de Bachillerato de Ciencias y Tecnología",
   "centro": "IES Ricardo Ortega",
   "ano_academico": "2026-2027",
+  "evaluacion_actual_id": 2,
   "tema_actual_id": 3,
+  "evaluaciones": [
+    {
+      "id": 1,
+      "nombre": "1.ª Evaluación",
+      "estado": "completada",
+      "etiqueta": "Evaluación cerrada",
+      "subtitulo": "Álgebra, ecuaciones, números complejos y sistemas"
+    },
+    {
+      "id": 2,
+      "nombre": "2.ª Evaluación",
+      "estado": "en_curso",
+      "etiqueta": "En curso",
+      "subtitulo": "Trigonometría, geometría analítica y funciones"
+    }
+  ],
   "tarea_classroom_activa": {
-    "existe": false,
-    "tema_id": 2,
-    "tarea_id": "Tarea-04",
-    "titulo": "Tarea 4: Números Complejos (Problemas 13 al 16 de la Hoja)",
-    "fecha_limite": "Lunes 16 de Noviembre de 2026 (20:00 h)",
-    "estado": "cerrada",
-    "pdf_tarea": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
+    "existe": true,
+    "tema_id": 3,
+    "tarea_id": "Tarea-05",
+    "titulo": "Tarea de Navidad: Razones trigonométricas, distancias y arcos",
+    "fecha_limite": "Miércoles 6 de Enero de 2027 (20:00 h)",
+    "estado": "activa",
+    "pdf_tarea": "pdf/Tarea_Navidad_Tema3_Trigonometria_1Bach.pdf",
     "pdf_solucionario": null,
-    "aviso": "Plazo de entrega finalizado el Lunes 16 de Noviembre a las 20:00 h."
+    "aviso": "Tarea de Navidad del Tema 3 (14 ejercicios) — Entrega en Google Classroom antes del miércoles 6 de enero a las 20:00 h."
   },
   "control_test_activo": {
     "existe": false,
-    "tema_id": 1,
-    "test_id": "Examen-01",
-    "titulo": "Examen Tema 1: Herramientas del Álgebra",
-    "fecha": "Lunes 26 de Octubre de 2026",
+    "tema_id": 2,
+    "test_id": "Recup-02-B",
+    "titulo": "Recuperación y Subida de Nota Tema 2 (Pruebas A y B)",
+    "fecha": "15 y 16 de Diciembre de 2026",
     "estado": "solucionario_disponible",
-    "pdf_examen": "pdf/Examen_Tema1_Herramientas_del_Algebra_1Bach.pdf",
-    "pdf_solucionario": "pdf/Examen_Tema1_Herramientas_del_Algebra_1Bach_Solucionario.pdf",
-    "aviso": "Examen del Tema 1 finalizado. Consulta el enunciado y el solucionario resuelto en la pestaña del Tema 1."
+    "pdf_examen": "pdf/Examen_Recuperacion_Tema2_PruebaA_1Bach.pdf",
+    "pdf_solucionario": "pdf/Solucionario_Recuperacion_Tema2_PruebaA_1Bach.pdf",
+    "aviso": "1.ª Evaluación cerrada. Enunciados y solucionarios completos disponibles en el Temario (1.ª Evaluación)."
   },
   "ultima_clase": {
-    "fecha": "Jueves 10 y Viernes 11 de Diciembre de 2026",
+    "fecha": "Jueves 10, Viernes 11 y Jueves 17 de Diciembre de 2026",
     "tema_id": 3,
+    "evaluacion": "2.ª Evaluación",
     "tema_titulo": "Tema 3: Trigonometría Plana y Resolución de Triángulos",
-    "titulo_sesion": "Sesiones 5 y 6: Reducción al Primer Cuadrante y Ángulos Mayores de 360° — Simetrías Visuales, Radianes y Movimiento Circular",
+    "titulo_sesion": "Sesiones 5, 6 y 7: Reducción al Primer Cuadrante, Ángulos Mayores de 360° y Arranque de la Tarea de Navidad",
     "referencia_apuntes": "Bloque 1.3: Simetrías visuales, complementarios y ángulos > 360° (Págs. 5 – 7) y Problema 1.4 (Págs. 7 – 9 de Apuntes Tema 3)",
-    "mision_semanal": "Practicar en tu libreta la reducción al primer cuadrante dibujando siempre la circunferencia goniométrica antes de escribir el signo (y afianzar el Ejercicio 3 de la Hoja de Problemas del Tema 3).",
-    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de las Sesiones 5 y 6 (tabla del 1.er cuadrante, simetrías en grados y radianes, reducción algebraica sin ángulo y problema de la centrifugadora espacial).",
+    "mision_semanal": "Terminar los 4 ejercicios de reducción al primer cuadrante y arrancar en clase la Tarea de Navidad del Tema 3 (entrega en Classroom hasta el miércoles 6 de enero a las 20:00 h).",
+    "trabajo_semanal_pendiente": "Completar en tu libreta los 4 ejercicios de las Sesiones 5, 6 y 7 y empezar la Tarea de Navidad (14 ejercicios en 3 bloques con soluciones breves de autocomprobación al final del PDF).",
+    "accion_mision": "tarea",
     "ejercicios_vistos": [
       {
         "numero": 1,
@@ -182,6 +201,7 @@ window.CURSO_CONFIG = {
       "codigo": "T01",
       "numero": 1,
       "titulo": "Herramientas del Álgebra",
+      "evaluacion_id": 1,
       "evaluacion": "1.ª Evaluación",
       "estado": "completado",
       "sesiones_impartidas": 20,
@@ -194,35 +214,40 @@ window.CURSO_CONFIG = {
       "ejercicios_listos": true,
       "total_ejercicios_libreta": 15,
       "total_tareas_classroom": 2,
-      "total_controles_test": 2
+      "total_controles_test": 4
     },
     {
       "id": 2,
       "codigo": "T02",
       "numero": 2,
       "titulo": "Ecuaciones, Números Complejos y Sistemas",
+      "evaluacion_id": 1,
       "evaluacion": "1.ª Evaluación",
       "estado": "completado",
       "sesiones_impartidas": 16,
       "descripcion": "Ecuaciones polinómicas y racionales, ecuaciones con radicales, exponenciales y logarítmicas, números complejos (forma binómica, operaciones y plano complejo), sistemas de ecuaciones algebraicos y geométricos, y Método de Gauss con matrices.",
       "apuntes_pdf": "pdf/Apuntes_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
       "ejercicios_pdf": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
+      "ejercicios_solucionario_pdf": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach_Solucionario.pdf",
+      "guia_apoyo_pdf": "pdf/Guia_Visual_Geometria_Areas_Volumenes_1Bach.pdf",
+      "guia_apoyo_titulo": "Guía Visual de Geometría",
       "repaso_pdf": "pdf/Ficha_Repaso_Examen_Tema2_Ecuaciones_Sistemas_Gauss_1Bach.pdf",
       "repaso_solucionario_pdf": "pdf/Ficha_Repaso_Examen_Tema2_Ecuaciones_Sistemas_Gauss_1Bach_Solucionario.pdf",
       "apuntes_listos": true,
       "ejercicios_listos": true,
       "total_ejercicios_libreta": 0,
       "total_tareas_classroom": 2,
-      "total_controles_test": 0
+      "total_controles_test": 4
     },
     {
       "id": 3,
       "codigo": "T03",
       "numero": 3,
       "titulo": "Trigonometría Plana y Resolución de Triángulos",
-      "evaluacion": "1.ª Evaluación",
+      "evaluacion_id": 2,
+      "evaluacion": "2.ª Evaluación",
       "estado": "en_curso",
-      "sesiones_impartidas": 6,
+      "sesiones_impartidas": 7,
       "descripcion": "El radián y longitud de arco, razones trigonométricas y recíprocas, circunferencia goniométrica, identidades pitagóricas, simetrías visuales, resolución de triángulos (doble observación, Teorema del Seno con caso ambiguo y Teorema del Coseno), fórmulas de suma, ángulo doble y mitad, identidades, ecuaciones y sistemas trigonométricos.",
       "apuntes_pdf": "pdf/Apuntes_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
       "ejercicios_pdf": "pdf/Ficha_Problemas_Tema3_Trigonometria_1Bach.pdf?v=20261203_2254",
@@ -231,7 +256,7 @@ window.CURSO_CONFIG = {
       "apuntes_listos": true,
       "ejercicios_listos": true,
       "total_ejercicios_libreta": 0,
-      "total_tareas_classroom": 0,
+      "total_tareas_classroom": 1,
       "total_controles_test": 0
     }
   ]

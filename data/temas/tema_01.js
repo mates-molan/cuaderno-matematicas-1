@@ -56,6 +56,7 @@ window.TEMAS_DATA[1] = {
       "evaluacion": "1.ª Evaluación",
       "estado": "solucionario_disponible",
       "num_preguntas": 10,
+      "formato": "10 cuestiones tipo test",
       "descripcion": "Radicales, racionalización y logaritmos.",
       "pdf_examen": "pdf/Examen_Test_Radicales_Logaritmos_1Bach_Master.pdf",
       "pdf_solucionario": "pdf/Examen_Test_Radicales_Logaritmos_1Bach_Solucionario.pdf"
@@ -68,9 +69,36 @@ window.TEMAS_DATA[1] = {
       "evaluacion": "1.ª Evaluación",
       "estado": "solucionario_disponible",
       "num_preguntas": 5,
+      "formato": "5 ejercicios · 10 puntos",
       "descripcion": "Inecuaciones con valor absoluto e intervalos, radicales y racionalización cúbica, logaritmos, fracciones algebraicas y Binomio de Newton.",
       "pdf_examen": "pdf/Examen_Tema1_Herramientas_del_Algebra_1Bach.pdf",
       "pdf_solucionario": "pdf/Examen_Tema1_Herramientas_del_Algebra_1Bach_Solucionario.pdf"
+    },
+    {
+      "id": "Examen-01-R1",
+      "numero": 3,
+      "titulo": "Examen Tema 1 (Repetición — Parte 1): Números Reales y Radicales",
+      "fecha": "Martes 17 de Noviembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 2,
+      "formato": "2 ejercicios · 5 puntos",
+      "descripcion": "Inecuación con valor absoluto, operaciones con intervalos, simplificación de radicales y racionalización.",
+      "pdf_examen": "pdf/Examen_Tema1_Repeticion_Parte1_1Bach.pdf",
+      "pdf_solucionario": "pdf/Examen_Tema1_Repeticion_Parte1_1Bach_Solucionario.pdf"
+    },
+    {
+      "id": "Examen-01-R2",
+      "numero": 4,
+      "titulo": "Examen Tema 1 (Repetición — Parte 2): Logaritmos, Fracciones y Binomio",
+      "fecha": "Miércoles 18 de Noviembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 3,
+      "formato": "3 ejercicios · 5 puntos",
+      "descripcion": "Cálculo y propiedades de logaritmos, fracciones algebraicas con dominio y Binomio de Newton.",
+      "pdf_examen": "pdf/Examen_Tema1_Repeticion_Parte2_1Bach.pdf",
+      "pdf_solucionario": "pdf/Examen_Tema1_Repeticion_Parte2_1Bach_Solucionario.pdf"
     }
   ],
   "sesiones": [
@@ -1410,7 +1438,7 @@ window.TEMAS_DATA[1] = {
     {
       "semana_numero": 6,
       "rango_fechas": "19 Oct - 23 Oct 2026",
-      "estado": "actual",
+      "estado": "anterior",
       "meta_semanal": "Cerrar la hoja de ejercicios con el Teorema del Binomio de Newton (desarrollos con Tartaglia, cálculo analítico de términos concretos y término independiente) y operaciones con fracciones algebraicas (Ejercicios 14 y 15).",
       "ejercicios": [
         {

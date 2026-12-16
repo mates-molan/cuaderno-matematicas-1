@@ -9,6 +9,9 @@ window.TEMAS_DATA[2] = {
   "sesiones_impartidas": 16,
   "apuntes_pdf": "pdf/Apuntes_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
   "ejercicios_pdf": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
+  "ejercicios_solucionario_pdf": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach_Solucionario.pdf",
+  "guia_apoyo_pdf": "pdf/Guia_Visual_Geometria_Areas_Volumenes_1Bach.pdf",
+  "guia_apoyo_titulo": "Guía Visual de Geometría",
   "repaso_pdf": "pdf/Ficha_Repaso_Examen_Tema2_Ecuaciones_Sistemas_Gauss_1Bach.pdf",
   "repaso_solucionario_pdf": "pdf/Ficha_Repaso_Examen_Tema2_Ecuaciones_Sistemas_Gauss_1Bach_Solucionario.pdf",
   "tareas_classroom": [
@@ -18,7 +21,7 @@ window.TEMAS_DATA[2] = {
       "titulo": "Tarea 3: Ecuaciones y Modelado (Problemas 1 al 12 de la Hoja)",
       "fecha_asignacion": "5 de Noviembre de 2026",
       "fecha_limite": "Jueves 12 de Noviembre de 2026 (20:00 h)",
-      "estado": "cerrada",
+      "estado": "solucionario_disponible",
       "pdf_tarea": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
       "pdf_solucionario": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach_Solucionario.pdf",
       "criterios_entrega": "Resuelve los problemas 1 al 12 de la hoja en tu libreta a mano, con orden, limpieza y todos los pasos algebraicos bien explicados (planteamiento, resolución y sentido real). Sube un único archivo PDF escaneado a Google Classroom (no se admiten fotos sueltas ni más de un archivo) antes del jueves 12 de Noviembre a las 20:00 h.",
@@ -43,9 +46,9 @@ window.TEMAS_DATA[2] = {
       "titulo": "Tarea 4: Números Complejos (Problemas 13 al 16 de la Hoja)",
       "fecha_asignacion": "13 de Noviembre de 2026",
       "fecha_limite": "Lunes 16 de Noviembre de 2026 (20:00 h)",
-      "estado": "cerrada",
+      "estado": "solucionario_disponible",
       "pdf_tarea": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach.pdf",
-      "pdf_solucionario": null,
+      "pdf_solucionario": "pdf/Ficha_Problemas_Tema2_Ecuaciones_Complejos_Sistemas_1Bach_Solucionario.pdf",
       "criterios_entrega": "Resuelve los problemas 13 al 16 de la hoja (Bloque II: Números complejos) en tu libreta a mano, con orden, limpieza, operaciones paso a paso en forma binómica y representaciones gráficas claras en el plano complejo. Sube un único archivo PDF escaneado a Google Classroom (no se admiten fotos sueltas ni más de un archivo) antes del lunes 16 de Noviembre a las 20:00 h.",
       "ejercicios_incluidos": [
         "Problema 13: El problema «inútil» de Cardano (Ecuación de 2.º grado en ℂ y raíces complejas conjugadas).",
@@ -55,7 +58,60 @@ window.TEMAS_DATA[2] = {
       ]
     }
   ],
-  "controles_test": [],
+  "controles_test": [
+    {
+      "id": "Examen-02",
+      "numero": 1,
+      "titulo": "Examen Tema 2: Ecuaciones y Sistemas",
+      "fecha": "Viernes 27 de Noviembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 4,
+      "formato": "4 problemas · 10 puntos",
+      "descripcion": "Ecuación con radicales, sistema parábola-recta, circunferencia-recta y Método de Gauss.",
+      "pdf_examen": "pdf/Examen_Tema2_Ecuaciones_Sistemas_1Bach.pdf",
+      "pdf_solucionario": "pdf/Examen_Tema2_Ecuaciones_Sistemas_1Bach_Solucionario.pdf"
+    },
+    {
+      "id": "Examen-02-Rep",
+      "numero": 2,
+      "titulo": "Examen Tema 2 (Modelo Alternativo)",
+      "fecha": "Viernes 4 de Diciembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 4,
+      "formato": "4 problemas · 10 puntos",
+      "descripcion": "Ecuación racional de velocidades, intersección de circunferencias, sistema logarítmico y Método de Gauss.",
+      "pdf_examen": "pdf/Examen_Tema2_Ecuaciones_Sistemas_Repeticion_1Bach.pdf",
+      "pdf_solucionario": "pdf/Examen_Tema2_Ecuaciones_Sistemas_Repeticion_1Bach_Solucionario.pdf"
+    },
+    {
+      "id": "Recup-02-A",
+      "numero": 3,
+      "titulo": "Recuperación y Subida de Nota Tema 2 — Prueba A",
+      "fecha": "Martes 15 de Diciembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 3,
+      "formato": "3 problemas · 7,5 puntos",
+      "descripcion": "Sistema 3×3 por Gauss con infinitas soluciones, sistema circunferencia-parábola y ecuación logarítmica.",
+      "pdf_examen": "pdf/Examen_Recuperacion_Tema2_PruebaA_1Bach.pdf",
+      "pdf_solucionario": "pdf/Solucionario_Recuperacion_Tema2_PruebaA_1Bach.pdf"
+    },
+    {
+      "id": "Recup-02-B",
+      "numero": 4,
+      "titulo": "Recuperación y Subida de Nota Tema 2 — Prueba B",
+      "fecha": "Miércoles 16 de Diciembre de 2026",
+      "evaluacion": "1.ª Evaluación",
+      "estado": "solucionario_disponible",
+      "num_preguntas": 1,
+      "formato": "1 problema · 2,5 puntos",
+      "descripcion": "Problema de modelado con sistema no lineal de áreas, tiempos y recorrido perimetral.",
+      "pdf_examen": "pdf/Examen_Recuperacion_Tema2_PruebaB_1Bach.pdf",
+      "pdf_solucionario": "pdf/Solucionario_Recuperacion_Tema2_PruebaB_1Bach.pdf"
+    }
+  ],
   "semanas_ejercicios": [],
   "sesiones": [
     {
